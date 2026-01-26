@@ -36,7 +36,6 @@ router.route('/:id')
 
     .put([
         verifyToken, 
-        isAdmin,
         check('id', 'No es válido el ID').isMongoId(),
         check('role', 'No es un rol válido').optional().isIn(['ADMIN', 'USER']),
         validateFields

@@ -69,6 +69,9 @@ const taskRoutes = (redisClient) => {
         validateFields
     ], (req, res) => controller.assignTask(req, res, redisClient));
 
+    router.get('/asignadas',
+         verifyToken, 
+         (req, res) => controller.getAssignedTasks(req, res, redisClient));
 
     router.route('/')
         .get(verifyToken, (req, res) => 
