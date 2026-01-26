@@ -1,15 +1,13 @@
 import { Router } from 'express';
 import { check } from 'express-validator';
 import controller from '../controllers/taskController.js';
-import { verifyToken } from '../middlewares/validarJWT.js';
-import { isAdmin } from '../middlewares/esAdmin.js';
-import { validateFields } from '../middlewares/validarCampos.js'; //
+import { verifyToken } from '../middlewares/validateJWT.js';
+import { isAdmin } from '../middlewares/isAdmin.js';
+import { validateFields } from '../middlewares/validateFields.js'; //
 
 const taskRoutes = (redisClient) => {
     
     const router = Router();
-
-
 
     router.get('/sin-asignar', verifyToken, (req, res) => 
         controller.getUnassignedOrdered(req, res, redisClient)

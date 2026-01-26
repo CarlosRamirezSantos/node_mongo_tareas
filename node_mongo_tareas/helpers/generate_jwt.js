@@ -12,7 +12,7 @@ export const generateJWT = (uid = '') => {
     return token;
 }
 
-export const generateJWTRoles = (uid = '', roles = []) => {
+export const generateJWTRoles = (uid = '', roles = []) => { // Esta es la que voy a usar
 
     console.log("⚠️ UID:" + uid)
     console.log("SECRET:", process.env.JWT_SECRET)

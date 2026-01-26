@@ -11,7 +11,7 @@ import kleur from 'kleur';
 
 import { typeDefs } from '../typeDefs/typeDefs.js';
 import { resolvers } from '../resolvers/resolvers.js';
-import { validarJWT_GQL } from '../middlewares/validarJWT.js';
+import { validarJWT_GQL } from '../middlewares/validateJWT.js';
 
 // Rutas REST
 import authRoutes from '../routes/authRoutes.js';
@@ -34,7 +34,7 @@ class Server {
         this.io = new SocketServer(this.serverWebSocket, {
             cors: {
                 origin: '*',
-                methods: ['GET', 'POST']
+                methods: ['GET', 'POST', 'PUT', 'DELETE']
             }
         });
 
@@ -109,7 +109,7 @@ class Server {
         // CORS ULTRA SIMPLE (como tu amigo)
         this.app.use(cors({
             origin: '*',
-            methods: ['GET', 'POST'],
+            methods: ['GET', 'POST', 'PUT', 'DELETE'],
             allowedHeaders: ['Content-Type', 'Authorization', 'x-token']
         }));
 

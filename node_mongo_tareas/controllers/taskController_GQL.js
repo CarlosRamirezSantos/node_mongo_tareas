@@ -1,6 +1,6 @@
 import Task from '../models/taskMongoose.js';
 const CACHE_PREFIX = "tasks:gql:";
-const CACHE_TTL = 60;
+
 
 export const getTasksByDifficultyGQL = async (difficulty, context) => {
     const { redisClient } = context || {}; 
@@ -20,7 +20,7 @@ export const getTasksByDifficultyGQL = async (difficulty, context) => {
         const tasks = await Task.find({ difficulty: difficulty }).populate('user');
 
         if (redisClient) {
-            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+            await redisClient.setEx(key, process.env.CACHE_TTL, JSON.stringify(tasks));
         }
 
         return tasks;
@@ -50,7 +50,7 @@ export const getUnassignedTasksGQL = async (context) => {
         .populate('user');
 
         if (redisClient) {
-            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+            await redisClient.setEx(key, process.env.CACHE_TTL, JSON.stringify(tasks));
         }
 
         return tasks;
@@ -77,7 +77,7 @@ export const getTasksByUserGQL = async (userId, context) => {
         const tasks = await Task.find({ user: userId }).populate('user');
 
         if (redisClient) {
-            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+            await redisClient.setEx(key, process.env.CACHE_TTL, JSON.stringify(tasks));
         }
 
         return tasks;
@@ -113,7 +113,7 @@ export const getTasksByRangeGQL = async (min, max, context) => {
         const tasks = await Task.find({ difficulty: { $in: selectedLevels } }).populate('user');
 
         if (redisClient) {
-            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+            await redisClient.setEx(key, process.env.CACHE_TTL, JSON.stringify(tasks));
         }
 
         return tasks;

@@ -2,9 +2,9 @@ import { Router } from 'express';
 import pkg from 'express-validator';
 import controller from '../controllers/userController.js';
 
-import { verifyToken } from '../middlewares/validarJWT.js';
-import { isAdmin } from '../middlewares/esAdmin.js';
-import { validateFields } from '../middlewares/validarCampos.js';
+import { verifyToken } from '../middlewares/validateJWT.js';
+import { isAdmin } from '../middlewares/isAdmin.js';
+import { validateFields } from '../middlewares/validateFields.js';
 const { check } = pkg;
 export const router = Router();
 

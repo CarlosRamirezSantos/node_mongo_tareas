@@ -5,7 +5,6 @@ import {
     getTasksByRangeGQL 
 } from '../controllers/taskController_GQL.js';
 
-// Ejemplo de cómo llamar a las funciones nuevas:
 const resolvers = {
     Query: {
         getTasksByDifficulty: (_, args, context) => getTasksByDifficultyGQL(args.difficulty, context),

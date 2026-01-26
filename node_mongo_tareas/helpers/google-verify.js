@@ -10,7 +10,6 @@ export const googleVerify = async (idToken = '') => {
         });
 
         const payload = ticket.getPayload();
-        
         const { name, picture, email } = payload;
 
         return { name, img: picture, email };
