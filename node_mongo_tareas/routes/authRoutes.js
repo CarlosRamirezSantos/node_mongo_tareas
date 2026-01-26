@@ -22,4 +22,9 @@ router.post('/register', [
     validateFields
 ], authController.register);
 
+router.post('/google', [
+    check('id_token', 'El id_token es necesario').not().isEmpty(),
+    validateFields
+], authController.googleSignIn);
+
 export default router;

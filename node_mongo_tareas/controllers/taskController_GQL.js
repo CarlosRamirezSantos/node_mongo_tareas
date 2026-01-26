@@ -1,66 +1,123 @@
 import Task from '../models/taskMongoose.js';
-import User from '../models/userMongoose.js';
+const CACHE_PREFIX = "tasks:gql:";
+const CACHE_TTL = 60;
 
-export const getUnassigned = async () => {
+export const getTasksByDifficultyGQL = async (difficulty, context) => {
+    const { redisClient } = context || {}; 
+    const key = `${CACHE_PREFIX}difficulty:${difficulty}`;
+
     try {
-        const tasks = await Task.find({ user: null })
-                                .sort({ duration: 1, difficulty: -1 });
+
+        if (redisClient) {
+            const cached = await redisClient.get(key);
+            if (cached) {
+                console.log(`🚀 Cache GQL (Dificultad ${difficulty}) usado`);
+                return JSON.parse(cached);
+            }
+        }
+
+        console.log("🐢 Consultando MongoDB (Dificultad)...");
+        const tasks = await Task.find({ difficulty: difficulty }).populate('user');
+
+        if (redisClient) {
+            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+        }
+
         return tasks;
     } catch (error) {
-        throw new Error('Error al buscar tareas sin asignar: ' + error.message);
+        throw new Error("Error al obtener tareas por dificultad: " + error.message);
     }
 };
 
-export const getMyTasks = async (uid) => {
+export const getUnassignedTasksGQL = async (context) => {
+    const { redisClient } = context || {};
+    const key = `${CACHE_PREFIX}unassigned`;
+
     try {
-        const tasks = await Task.find({ user: uid });
+        if (redisClient) {
+            const cached = await redisClient.get(key);
+            if (cached) {
+                console.log(`🚀 Cache GQL (Sin Asignar) usado`);
+                return JSON.parse(cached);
+            }
+        }
+
+        console.log("🐢 Consultando MongoDB (Sin Asignar)...");
+        const tasks = await Task.find({
+            $or: [{ user: null }, { user: { $exists: false } }]
+        })
+        .sort({ duration: 1, difficulty: 1 })
+        .populate('user');
+
+        if (redisClient) {
+            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+        }
+
         return tasks;
     } catch (error) {
-        throw new Error('Error al buscar tus tareas: ' + error.message);
+        throw new Error("Error al obtener tareas sin asignar: " + error.message);
     }
 };
 
-export const getByDifficulty = async (level) => {
+export const getTasksByUserGQL = async (userId, context) => {
+    const { redisClient } = context || {};
+    const key = `${CACHE_PREFIX}user:${userId}`;
+
     try {
-        const tasks = await Task.find({ difficulty: level });
+
+        if (redisClient) {
+            const cached = await redisClient.get(key);
+            if (cached) {
+                console.log(`🚀 Cache GQL (Usuario ${userId}) usado`);
+                return JSON.parse(cached);
+            }
+        }
+
+        console.log("🐢 Consultando MongoDB (Usuario)...");
+        const tasks = await Task.find({ user: userId }).populate('user');
+
+        if (redisClient) {
+            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+        }
+
         return tasks;
     } catch (error) {
-        throw new Error('Error al filtrar por dificultad: ' + error.message);
+        throw new Error("Error al obtener tareas del usuario: " + error.message);
     }
 };
 
-export const getByRange = async (min, max) => {
-    try {
-        const tasks = await Task.find({ 
-            duration: { $gte: min, $lte: max } 
-        });
-        return tasks;
-    } catch (error) {
-        throw new Error('Error al filtrar por rango: ' + error.message);
-    }
-};
+export const getTasksByRangeGQL = async (min, max, context) => {
+    const { redisClient } = context || {};
+    const key = `${CACHE_PREFIX}range:${min}-${max}`;
 
-export const getDifficultyCounter = async () => {
     try {
-        const count = await Task.countDocuments({ difficulty: 'XL' });
-        return count;
-    } catch (error) {
-        throw new Error('Error al contar tareas difíciles: ' + error.message);
-    }
-};
+        const levels = ['XS', 'S', 'M', 'L', 'XL'];
+        const minIndex = levels.indexOf(min);
+        const maxIndex = levels.indexOf(max);
 
+        if (minIndex === -1 || maxIndex === -1) {
+            throw new Error("Dificultad no válida. Usa: XS, S, M, L, XL");
+        }
 
-export const assignTaskAdmin = async (idTask, idUser) => {
-    try {
-        const task = await Task.findByIdAndUpdate(
-            idTask, 
-            { user: idUser, status: 'PENDIENTE' }, 
-            { new: true }
-        ).populate('user');
+        if (redisClient) {
+            const cached = await redisClient.get(key);
+            if (cached) {
+                console.log(`🚀 Cache GQL (Rango ${min}-${max}) usado`);
+                return JSON.parse(cached);
+            }
+        }
+
+        const selectedLevels = levels.slice(minIndex, maxIndex + 1);
+        console.log("🐢 Consultando MongoDB (Rango)...");
         
-        if (!task) throw new Error("Task not found");
-        return task;
+        const tasks = await Task.find({ difficulty: { $in: selectedLevels } }).populate('user');
+
+        if (redisClient) {
+            await redisClient.setEx(key, CACHE_TTL, JSON.stringify(tasks));
+        }
+
+        return tasks;
     } catch (error) {
-        throw new Error('Error al asignar tarea: ' + error.message);
+        throw new Error("Error al filtrar por rango: " + error.message);
     }
 };

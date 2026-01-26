@@ -1,40 +1,34 @@
-import { gql } from 'graphql-tag';
-
-const typeDefs = gql`
-
-  # ... (Your Person, Comment, etc. types stay the same) ...
-
-  # New Task Type
+const typeDefs = `#graphql
   type Task {
     id: ID
-    titulo: String
-    descripcion: String
-    duracion: Int
-    dificultad: String
-    estado: String
-    usuario: Person  # Relationship with Person type
+    title: String
+    description: String
+    difficulty: String 
+    duration: Int
+    status: String
+    assignedTo: User
+  }
+
+  type User {
+    id: ID
+    username: String
+    email: String
+    role: String
   }
 
   type Query {
-    # ... (What you already had) ...
+    # 1. Tareas por dificultad
+    getTasksByDifficulty(difficulty: String!): [Task]
     
-    # 4 NEW TASK QUERIES
-    unassignedTasks: [Task]
-    myTasks: [Task]
-    tasksByDifficulty(nivel: String!): [Task]
-    tasksByRange(min: Int!, max: Int!): [Task]
+    # 2. Tareas sin asignar
+    getUnassignedTasks: [Task]
     
-    # Extra (Counter)
-    maxDifficultyTasks: Int 
-    # Extra (Tasks of another user)
-    userTasks(idUsuario: ID!): [Task]
+    # 3. Tareas de un usuario específico
+    getTasksByUser(userId: ID!): [Task]
+    
+    # 4. Tareas en un rango (ej: XS a M) o consulta personalizada
+    getTasksByRange(min: String, max: String): [Task]
   }
+`;
 
-  type Mutation {
-    # ... (What you already had) ...
-    
-    # Manual assignment
-    assignTask(idTarea: ID!, idUsuario: ID!): Task
-  }
-`
-export default typeDefs;
+export { typeDefs };

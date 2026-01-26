@@ -48,3 +48,5 @@ router.route('/:id')
         check('id', 'No es válido el ID').isMongoId(),
         validateFields
     ], controller.usersDelete);
+
+export default router;
