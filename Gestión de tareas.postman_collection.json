@@ -1,0 +1,910 @@
+{
+  "info": {
+    "_postman_id": "45d23bc6-1e6d-4f29-9c86-3e51f9ce3ae0",
+    "name": "Gestión de tareas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48599491"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Ver todos los usuarios",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "jwt",
+              "jwt": [
+                {
+                  "key": "secret",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3Njg5MjcxMjAsImV4cCI6MTc2ODk0MTUyMH0.PkNlAZtAuNh3S9RwB-9G3b0O75H5bClf3f2oPVLbXWE",
+                  "type": "string"
+                },
+                {
+                  "key": "algorithm",
+                  "value": "HS256",
+                  "type": "string"
+                },
+                {
+                  "key": "isSecretBase64Encoded",
+                  "value": false,
+                  "type": "boolean"
+                },
+                {
+                  "key": "payload",
+                  "value": "{}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "headerPrefix",
+                  "value": "Bearer",
+                  "type": "string"
+                },
+                {
+                  "key": "queryParamKey",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "header",
+                  "value": "{}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver usuario por id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "jwt",
+              "jwt": [
+                {
+                  "key": "secret",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3Njg5MjcxMjAsImV4cCI6MTc2ODk0MTUyMH0.PkNlAZtAuNh3S9RwB-9G3b0O75H5bClf3f2oPVLbXWE",
+                  "type": "string"
+                },
+                {
+                  "key": "algorithm",
+                  "value": "HS256",
+                  "type": "string"
+                },
+                {
+                  "key": "isSecretBase64Encoded",
+                  "value": false,
+                  "type": "boolean"
+                },
+                {
+                  "key": "payload",
+                  "value": "{}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "headerPrefix",
+                  "value": "Bearer",
+                  "type": "string"
+                },
+                {
+                  "key": "queryParamKey",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "header",
+                  "value": "{}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "http://localhost:9090/api/usuarios/6975ee24f0e9d907cbb72290",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "usuarios",
+                "6975ee24f0e9d907cbb72290"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Fernando5\", \r\n  \"email\": \"fernando5@gmail.com\",\r\n  \"password\": \"Camino23&\",\r\n  \"role\": \"USER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3Njg5Mjg3NjcsImV4cCI6MTc2ODk0MzE2N30.ngsexk8lPSOWl3KDjUgzeTSLi6FAtGoojtJn2-OgoN4",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Fernando35\", \r\n  \"email\": \"fernando133@gmail.com\",\r\n  \"password\": \"Camino23&\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/usuarios/6964425701005a68d67779e5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "usuarios",
+                "6964425701005a68d67779e5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar Usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/usuarios/6975f0a0f3affbbcbc4b32ab",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "usuarios",
+                "6975f0a0f3affbbcbc4b32ab"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tareas",
+      "item": [
+        {
+          "name": "Ver todas las tareas",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzOTM4NDcsImV4cCI6MTc2OTQwODI0N30.prqn2isZgqmIrT6iuKcUsT2_TidmIwRxndMp_oUEv9A",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver tarea por id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/69701804d98688a4e1e9221e",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "69701804d98688a4e1e9221e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear tarea",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzOTM4NDcsImV4cCI6MTc2OTQwODI0N30.prqn2isZgqmIrT6iuKcUsT2_TidmIwRxndMp_oUEv9A",
+                "type": "text"
+              },
+              {
+                "key": "",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{  \r\n\"title\": \"Arreglar PC 33\", \r\n\"duration\": 2, \r\n\"difficulty\": \"XS\", \r\n\"description\": \"Opcional\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar tarea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{  \r\n\"title\": \"Arreglar PC\", \r\n\"duration\": 6\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/6975f2ae90be420d2401558b",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "6975f2ae90be420d2401558b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar tarea",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/6975f2ae90be420d2401558b",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "6975f2ae90be420d2401558b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Coger tarea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/coger/6975f33c90be420d24015590",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "coger",
+                "6975f33c90be420d24015590"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Soltar tarea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/soltar/69701847d98688a4e1e92222",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "soltar",
+                "69701847d98688a4e1e92222"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar el estado de la tarea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Arreglar PC\",\r\n    \"description\": \"Opcional\",\r\n    \"duration\": 2,\r\n    \"difficulty\": \"M\",\r\n    \"status\": \"EN_CURSO\",\r\n    \"usuario\": null,\r\n    \"_id\": \"696ff2a3d49561c715cef8a9\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/estado/696ff2a3d49561c715cef8a9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "estado",
+                "696ff2a3d49561c715cef8a9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver tareas sin asignar",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzOTM4NDcsImV4cCI6MTc2OTQwODI0N30.prqn2isZgqmIrT6iuKcUsT2_TidmIwRxndMp_oUEv9A",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/sin-asignar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "sin-asignar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver mis tareas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/mis-tareas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "mis-tareas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver tareas con max dificultad",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/max-dificultad",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "max-dificultad"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar tareas por nivel de dificultad",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/dificultad/M",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "dificultad",
+                "M"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver tareas de otros compañeros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmZjExMmQ0OTU2MWM3MTVjZWY4YTQiLCJyb2xlcyI6WyJVU0VSIl0sImlhdCI6MTc2OTMzNzc2MywiZXhwIjoxNzY5MzUyMTYzfQ.orziUlmoqqhQRZ5uSY9B3TNnRtJ0CvONDjwTY4446sU",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/usuario/696fade41386034eea079db3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "usuario",
+                "696fade41386034eea079db3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Asignar tareas como admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-token",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTc1ZWIzZWYwZTlkOTA3Y2JiNzIyOGIiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3NjkzMzU2MTQsImV4cCI6MTc2OTM1MDAxNH0.JA0L6ffCRSRYmOj6iD2dCxHtisJI7cA9fV67ToYcE9M",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n\"idTarea\": \"6975f7779cb1846231e6eca8\", \r\n\"idUsuario\": \"696ff112d49561c715cef8a4\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/tareas/asignar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "tareas",
+                "asignar"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login de usuario user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"gema@gmail.com\",\r\n  \"password\": \"Camino23&\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registro de usuario Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Carlos23\", \r\n  \"email\": \"carlos23@gmail.com\",\r\n  \"password\": \"Camino23&\",\r\n  \"role\": \"ADMIN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login de usuario Admin",
+          "request": {
+            "auth": {
+              "type": "jwt",
+              "jwt": [
+                {
+                  "key": "secret",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI2OTZmYWRlNDEzODYwMzRlZWEwNzlkYjMiLCJyb2xlcyI6WyJBRE1JTiJdLCJpYXQiOjE3Njg5MjcxMjAsImV4cCI6MTc2ODk0MTUyMH0.PkNlAZtAuNh3S9RwB-9G3b0O75H5bClf3f2oPVLbXWE",
+                  "type": "string"
+                },
+                {
+                  "key": "algorithm",
+                  "value": "HS256",
+                  "type": "string"
+                },
+                {
+                  "key": "isSecretBase64Encoded",
+                  "value": false,
+                  "type": "boolean"
+                },
+                {
+                  "key": "payload",
+                  "value": "{}",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "headerPrefix",
+                  "value": "Bearer",
+                  "type": "string"
+                },
+                {
+                  "key": "queryParamKey",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "header",
+                  "value": "{}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"fernando@gmail.com\",\r\n  \"password\": \"Camino23&\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registro de usuario user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Gema263\", \r\n  \"email\": \"gema293@gmail.com\",\r\n  \"password\": \"Camino23&\",\r\n  \"role\": \"USER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
